@@ -14,12 +14,17 @@ IRONVEIL X combines an encrypted IVXFS data volume with a separate BitLocker-pro
 
 ![Key derivation: Argon2id](https://img.shields.io/badge/Key%20derivation-Argon2id-0F766E?style=for-the-badge) ![Authentication: TOTP · 2FA](https://img.shields.io/badge/Authentication-TOTP%20%C2%B7%202FA-0F766E?style=for-the-badge) ![License: Closed Source](https://img.shields.io/badge/License-Closed%20Source-475569?style=for-the-badge)
 
+## Current development status
+
+**Development candidate — December 1, 2026.** The current build is not independently audited. Windows compatibility and regression testing must be completed before a final release.
+
 ## Cryptographic design
 
 | Component | Technology | Purpose |
 |---|---|---|
 | IVXFS | AES-256-GCM | Authenticated encryption of file contents and file names |
-| Password derivation | Argon2id | Memory-hard password-based key derivation |
+| Password derivation | Argon2id (128 MiB, 3 iterations, 4 lanes) | Memory-hard password-based key derivation |
+| Key derivation | HKDF-SHA512 | Derivation of purpose-specific keys |
 | Authentication | TOTP, six-digit code | Additional authentication factor |
 | Startup partition | BitLocker, XTS-AES-256 | Separate storage encryption layer |
 | Partition layout | GPT (shown in demo) | Separation of startup and IVXFS storage |
@@ -36,37 +41,33 @@ AES-GCM provides confidentiality and integrity when correctly implemented with u
 - Device and protection status, partition information and encryption method display.
 - Device identifiers and serial numbers are informational and can be copied or imitated; they are not proof of device authenticity.
 
+## Protection profiles and security architecture
+
+| Profile | Authentication |
+|---|---|
+| Standard | Password and local QR-based TOTP |
+| Enhanced | Password, TOTP and compatible TPM-backed local binding |
+| Hardware | Password, TOTP and compatible RSA-PIV smart card or YubiKey |
+
+Compatible profiles can optionally use an independent HTTPS authenticator service with IVXFS6 and an external rollback checkpoint. Offline operation remains available with local TOTP. Hardware availability depends on successful cryptographic compatibility checks.
+
+- Local rollback checkpoint protected by Windows DPAPI; additional checks before exports and changes.
+- Active IVXFS key buffers are pinned and explicitly cleared when released. This does not prevent memory dumps, paging or attacks by a compromised operating system.
+- The manager runs with administrator privileges; full privilege separation is not implemented.
+- Sessions initially last 60 minutes and can be extended; inactivity locking remains active after five minutes. Tray integration and an integrated bilingual guide are available.
+- Optional local Authenticode signing is supported. Self-signed certificates are not publicly trusted.
+
 ## Implementation scope
 
-This overview describes the architecture visible in the application and its integrated documentation. The programming language, UI framework, dependencies, Argon2id parameters, nonce management, on-disk IVXFS format and internal key hierarchy have not been verified from source code. No independent security audit is claimed.
+The application is developed in C# using .NET 10 and WPF. The documented mechanisms are based on the private development source and integrated guide, not an independent security audit. Local TOTP is not an independent cryptographic key factor; local rollback checks cannot guarantee detection if the local checkpoint is also restored. The optional HTTPS service requires connectivity and a protected server.
 
 ## Screenshots
 
-
-### Drive setup
-Select a compatible removable drive and configure its protection.
-![Drive setup](screenshots/2026-12-01%2002_00_20-IRONVEIL%20X.png)
-
-### Two-factor authentication
-Unlock IVXFS using the current authenticator code.
-![Two-factor authentication](screenshots/2026-12-01%2002_01_43-IRONVEIL%20X.png)
-
-### Encrypted file manager
-Manage files and folders within the unlocked IVXFS volume.
-![Encrypted file manager](screenshots/2026-12-01%2002_02_56-IRONVEIL%20X.png)
-
-### Integrated user guide
-Access guidance on setup, authentication, file management and recovery.
-![User guide](screenshots/2026-12-01%2002_03_17-IRONVEIL%20X.png)
-
-### Device and encryption information
-Review partition information, device details and encryption methods.
-![Encryption details](screenshots/2026-12-01%2002_04_05-IRONVEIL%20X.png)
-
+Updated screenshots will be added for the current interface. [Previous screenshots and documentation](https://github.com/JeromeX/Ironveil-X/tree/archive/2026-12-01).
 
 ## Video demonstration
 
-[English-language demonstration](docs/DEMO.md).
+[English-language demonstration of the previous interface](docs/DEMO.md).
 
 ## Downloads
 
