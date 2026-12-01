@@ -6,23 +6,14 @@
 
 IRONVEIL X kombiniert ein verschlüsseltes IVXFS-Datenvolume mit einer separaten BitLocker-geschützten Startpartition und einer grafischen Dateiverwaltung für Wechseldatenträger.
 
-## Technische Architektur
+## Technologie und Entwicklung
 
-```mermaid
-flowchart TD
-    A[Grafische Windows-Anwendung] --> B[USB / SD / MMC]
-    B --> C[GPT-Partitionslayout]
-    C --> D[BitLocker-Startpartition]
-    C --> E[IVXFS-Datenvolume]
-    D --> F[XTS-AES-256]
-    E --> G[AES-256-GCM]
-    H[Passwort / Argon2id] --> I[IVXFS-Zugriffskontrolle]
-    J[TOTP-Authenticator] --> I
-    I --> E
-    E --> K[Verschlüsselte Dateiverwaltung]
-```
-
-Das Diagramm zeigt die logische Architektur, nicht die interne Aufrufreihenfolge oder Schlüsselhierarchie.
+- **Plattform:** Windows
+- **Laufzeit und Entwicklungsplattform:** .NET 10
+- **Oberfläche:** grafische Desktop-Anwendung (DE/EN)
+- **Speichertechnik:** IVXFS, GPT und Windows BitLocker
+- **Kryptografie:** AES-256-GCM, XTS-AES-256, Argon2id und TOTP
+- **Veröffentlichungsmodell:** Closed Source
 
 ## Kryptografisches Design
 
@@ -91,4 +82,6 @@ Anzeige von Partitionen, Gerätedetails und Verschlüsselungsverfahren.
 
 ## Lizenz
 
-Lizenzbedingungen wurden noch nicht angegeben. Eine Open-Source-Lizenz wird nicht vorausgesetzt.
+**Proprietäre Software – Closed Source.**
+
+© 2026 IRONVEIL X. Alle Rechte vorbehalten. Der Quellcode wird nicht veröffentlicht oder zur Verfügung gestellt. Dieses Repository dient der öffentlichen Dokumentation und Bereitstellung von Releases. Es wird keine Open-Source-Lizenz gewährt. Maßgeblich sind gegebenenfalls die separat bereitgestellten Nutzungsbedingungen.
