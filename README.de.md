@@ -113,3 +113,7 @@ Die Anwendung wird mit C#, .NET 10 und WPF entwickelt. Die beschriebenen Mechani
 **Proprietäre Software – Closed Source.**
 
 © 2026 IRONVEIL X. Alle Rechte vorbehalten. Der Quellcode wird nicht veröffentlicht oder zur Verfügung gestellt. Dieses Repository dient der öffentlichen Dokumentation und Bereitstellung von Releases. Es wird keine Open-Source-Lizenz gewährt. Maßgeblich sind gegebenenfalls die separat bereitgestellten Nutzungsbedingungen.
+
+**Kostenloses, nichtkommerzielles Entwicklungsprojekt. Benutzung auf eigene Gefahr; zwingende gesetzliche Haftung bleibt unberührt.**
+
+[Proprietäre Lizenz](LICENSE.md) · [Haftungshinweise](DISCLAIMER.md) · [Drittanbieter-Lizenzen](THIRD-PARTY-NOTICES.md) · [Datenschutzhinweise](PRIVACY.md)
