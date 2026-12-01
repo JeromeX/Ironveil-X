@@ -4,21 +4,54 @@
 
 [English](README.md) | [Deutsch](README.de.md)
 
-IRONVEIL X is designed to protect removable storage devices and manage encrypted files and folders through a dedicated graphical interface. It combines IVXFS encryption, password-based authentication, authenticator codes and a separate BitLocker-protected startup partition.
+IRONVEIL X combines an encrypted IVXFS data volume with a separate BitLocker-protected startup partition and a dedicated graphical file manager for removable storage.
 
-## Features
+## Technical architecture
 
-- Support for USB, SD and MMC drives
-- IVXFS with AES-256-GCM encryption for files and file names
-- Argon2id for password-based key derivation
-- Password protection and TOTP-based two-factor authentication (2FA)
-- Separate BitLocker startup partition using XTS-AES-256
-- Import, export and removal of files and folders
-- Drive protection checks, locking and safe ejection
-- Two-part IVXFS recovery information and separate BitLocker recovery code
-- Integrated user guide and English/German interface
+```mermaid
+flowchart TD
+    A[Windows graphical application] --> B[Removable USB / SD / MMC drive]
+    B --> C[GPT partition layout]
+    C --> D[BitLocker startup partition]
+    C --> E[IVXFS data volume]
+    D --> F[XTS-AES-256]
+    E --> G[AES-256-GCM]
+    H[Password / Argon2id] --> I[IVXFS access control]
+    J[TOTP authenticator] --> I
+    I --> E
+    E --> K[Encrypted file manager]
+```
+
+The diagram is a logical overview, not a specification of internal call order or key hierarchy.
+
+## Cryptographic design
+
+| Component | Technology | Purpose |
+|---|---|---|
+| IVXFS | AES-256-GCM | Authenticated encryption of file contents and file names |
+| Password derivation | Argon2id | Memory-hard password-based key derivation |
+| Authentication | TOTP, six-digit code | Additional authentication factor |
+| Startup partition | BitLocker, XTS-AES-256 | Separate storage encryption layer |
+| Partition layout | GPT (shown in demo) | Separation of startup and IVXFS storage |
+
+AES-GCM provides confidentiality and integrity when correctly implemented with unique nonces and verified authentication tags. XTS-AES is designed for storage encryption and does not itself provide authenticated encryption. Argon2id is designed to increase the cost of password guessing; its effectiveness depends on the configured parameters. TOTP adds a time-based authentication factor and is not itself an encryption algorithm.
+
+## Application architecture and capabilities
+
+- Windows graphical interface with German and English localization.
+- Guided four-stage workflow: drive selection, password and 2FA, encryption, BitLocker and access.
+- Removable USB, SD and MMC storage; configurable IVXFS capacity.
+- Separate IVXFS and BitLocker passwords; IVXFS password minimum of twelve characters according to the integrated guide.
+- Dedicated file manager with file/folder import, export, removal, capacity display, locking and ejection.
+- Device and protection status, partition information and encryption method display.
+- Device identifiers and serial numbers are informational and can be copied or imitated; they are not proof of device authenticity.
+
+## Implementation scope
+
+This overview describes the architecture visible in the application and its integrated documentation. The programming language, UI framework, dependencies, Argon2id parameters, nonce management, on-disk IVXFS format and internal key hierarchy have not been verified from source code. No independent security audit is claimed.
 
 ## Screenshots
+
 
 ### Drive setup
 Select a compatible removable drive and configure its protection.
@@ -40,22 +73,21 @@ Access guidance on setup, authentication, file management and recovery.
 Review partition information, device details and encryption methods.
 ![Encryption details](screenshots/2026-12-01%2002_04_05-IRONVEIL%20X.png)
 
+
 ## Video demonstration
 
-[Watch the English-language demonstration](docs/DEMO.md).
+[English-language demonstration](docs/DEMO.md).
 
-## Getting started
+## Downloads
 
-Visit the [Releases](../../releases) page for available downloads and version-specific installation instructions.
+[Releases](../../releases)
 
 > [!WARNING]
-> Initial setup deletes all existing partitions and data on the selected drive. Back up your data before proceeding. Keep both IVXFS recovery parts separately and store your BitLocker recovery code securely. Test on a non-critical drive first.
+> Initial setup deletes all existing partitions and data on the selected drive.
 
 ## Security and feedback
 
-See [SECURITY.md](SECURITY.md) for reporting security issues. Use [Issues](../../issues) for general questions and reproducible bugs. Never publish passwords, recovery keys or authentication QR codes.
-
-The listed cryptographic features reflect the application interface and documentation; they do not constitute an independent security audit.
+[Security policy](SECURITY.md) · [Issues](../../issues)
 
 ## License
 
