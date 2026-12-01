@@ -1,12 +1,13 @@
 # Video demonstration / Videodemonstration
 
-**Ironveil X — Drive Protection & Encrypted File Management**
+## V2.0.0
 
-English narration / Englische Vertonung · approx. 16 minutes / ca. 16 Minuten
+New demonstration recorded; public video link not yet available.
 
-<!-- Replace this comment with the verified YouTube URL after upload. -->
-<!-- Nach dem Upload hier die geprüfte YouTube-URL eintragen. -->
+Neue Demonstration aufgenommen; öffentlicher Videolink steht noch aus.
 
-The demonstration covers protection setup, partition encryption, drive unlocking and encrypted file management.
+## Previous version / Vorherige Version
 
-Die Demonstration zeigt die Schutzeinrichtung, Partitionsverschlüsselung, Laufwerksentsperrung und Verwaltung verschlüsselter Dateien.
+[Previous demonstration on YouTube / Bisherige Demonstration auf YouTube](https://www.youtube.com/watch?v=-5rViYYxwjo)
+
+[Archived documentation / Archivierte Dokumentation](https://github.com/JeromeX/Ironveil-X/tree/archive/2026-12-01)
