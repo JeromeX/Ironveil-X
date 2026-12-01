@@ -1,33 +1,44 @@
-# Ironveil X
+# IRONVEIL X
+
+**Drive encryption manager for Windows**
 
 [English](README.md) | [Deutsch](README.de.md)
 
-Ironveil X is a Windows application for drive protection, authentication and encrypted file management.
+IRONVEIL X is designed to protect removable storage devices and manage encrypted files and folders through a dedicated graphical interface. It combines IVXFS encryption, password-based authentication, authenticator codes and a separate BitLocker-protected startup partition.
 
-## Features shown in the demonstration
+## Features
 
-- Drive selection and protection configuration
-- QR-code-based authentication setup
-- NTFS data partition encryption with progress feedback
-- Protection checks and drive unlocking
-- Encryption and management of selected files
+- Support for USB, SD and MMC drives
+- IVXFS with AES-256-GCM encryption for files and file names
+- Argon2id for password-based key derivation
+- Password protection and TOTP-based two-factor authentication (2FA)
+- Separate BitLocker startup partition using XTS-AES-256
+- Import, export and removal of files and folders
+- Drive protection checks, locking and safe ejection
+- Two-part IVXFS recovery information and separate BitLocker recovery code
+- Integrated user guide and English/German interface
 
-- ## Screenshots
+## Screenshots
 
 ### Drive setup
+Select a compatible removable drive and configure its protection.
 ![Drive setup](screenshots/drive-setup.webp)
 
 ### Two-factor authentication
-![2FA](screenshots/authentication.webp)
+Unlock IVXFS using the current authenticator code.
+![Two-factor authentication](screenshots/authentication.webp)
 
 ### Encrypted file manager
-![File manager](screenshots/file-manager.webp)
+Manage files and folders within the unlocked IVXFS volume.
+![Encrypted file manager](screenshots/file-manager.webp)
 
-### User guide
+### Integrated user guide
+Access guidance on setup, authentication, file management and recovery.
 ![User guide](screenshots/user-guide.webp)
 
-### Encryption details
-![Encryption](screenshots/encryption-details.webp)
+### Device and encryption information
+Review partition information, device details and encryption methods.
+![Encryption details](screenshots/encryption-details.webp)
 
 ## Video demonstration
 
@@ -35,12 +46,17 @@ Ironveil X is a Windows application for drive protection, authentication and enc
 
 ## Getting started
 
-Check the [Releases](../../releases) page for available downloads and version-specific installation instructions. Back up important data before modifying drive protection or partitions. Test on a non-critical drive first.
+Visit the [Releases](../../releases) page for available downloads and version-specific installation instructions.
+
+> [!WARNING]
+> Initial setup deletes all existing partitions and data on the selected drive. Back up your data before proceeding. Keep both IVXFS recovery parts separately and store your BitLocker recovery code securely. Test on a non-critical drive first.
 
 ## Security and feedback
 
-See [SECURITY.md](SECURITY.md) for reporting security issues. For general questions or reproducible bugs, use [Issues](../../issues). Never include passwords, recovery keys or authentication QR codes.
+See [SECURITY.md](SECURITY.md) for reporting security issues. Use [Issues](../../issues) for general questions and reproducible bugs. Never publish passwords, recovery keys or authentication QR codes.
+
+The listed cryptographic features reflect the application interface and documentation; they do not constitute an independent security audit.
 
 ## License
 
-Licensing terms have not been specified in this documentation package. No open-source license is implied.
+Licensing terms have not yet been specified. No open-source license is implied.
