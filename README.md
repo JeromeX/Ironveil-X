@@ -113,3 +113,7 @@ The application is developed in C# using .NET 10 and WPF. The documented mechani
 **Proprietary software — closed source.**
 
 © 2026 IRONVEIL X. All rights reserved. The source code is not published or made available. This repository provides public documentation and releases. No open-source license is granted. Any separately provided terms of use apply.
+
+**Free, non-commercial development project. Use at your own risk; mandatory statutory liability remains unaffected.**
+
+[Proprietary licence](LICENSE.md) · [Disclaimer](DISCLAIMER.md) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Privacy information](PRIVACY.md)
