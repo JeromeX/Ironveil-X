@@ -1,13 +1,13 @@
-# Ironveil X — Release description / Release-Beschreibung
+# IRONVEIL X V2.0.0 — Release description / Release-Beschreibung
 
 ## English
 
-Ironveil X provides a graphical workflow for drive protection and encrypted file management on Windows. The demonstration covers authentication setup, NTFS data partition encryption, protection checks and unlocking, as well as file encryption and management.
+Development candidate for Windows. IRONVEIL X combines an authenticated AES-256-GCM IVXFS data volume with a separate BitLocker XTS-AES-256 startup partition. It supports Standard, Enhanced (compatible TPM) and Hardware (compatible RSA-PIV) protection profiles, optional independent HTTPS authentication and an external rollback checkpoint for Standard and Hardware, and a bilingual desktop file manager.
 
-**Important:** Back up your data before use. Review the release-specific requirements and instructions before modifying partitions or drive protection.
+See [README](../README.md) and [changelog](../CHANGELOG.md). No independent security audit or publicly trusted code signature is claimed. Final regression testing remains outstanding. Back up data before setup: initial provisioning erases the selected drive.
 
 ## Deutsch
 
-Ironveil X bietet eine grafische Oberfläche für Laufwerksschutz und verschlüsselte Dateiverwaltung unter Windows. Die Demonstration zeigt die Authentifizierungseinrichtung, NTFS-Datenpartitionsverschlüsselung, Schutzprüfung und Entsperrung sowie die Verschlüsselung und Verwaltung von Dateien.
+Entwicklungskandidat für Windows. IRONVEIL X kombiniert ein authentifiziert verschlüsseltes IVXFS-Datenvolume (AES-256-GCM) mit einer separaten BitLocker-Startpartition (XTS-AES-256). Enthalten sind Standard, Enhanced (kompatibles TPM) und Hardware (kompatibles RSA-PIV), optional unabhängige HTTPS-Authentifizierung und ein externer Rollback-Prüfstand für Standard und Hardware sowie eine zweisprachige Dateiverwaltung.
 
-**Wichtig:** Sichere deine Daten vor der Nutzung. Beachte die versionsspezifischen Anforderungen und Anleitungen, bevor du Partitionen oder Laufwerksschutz änderst.
+Siehe [README](../README.de.md) und [Änderungsprotokoll](../CHANGELOG.md). Ein unabhängiges Sicherheitsaudit und eine öffentlich vertrauenswürdige Codesignatur liegen nicht vor. Finale Regressionstests stehen aus. Vor der Einrichtung Daten sichern: Die Ersteinrichtung löscht den ausgewählten Datenträger.
