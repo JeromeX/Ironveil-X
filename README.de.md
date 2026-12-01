@@ -8,12 +8,11 @@ IRONVEIL X kombiniert ein verschlüsseltes IVXFS-Datenvolume mit einer separaten
 
 ## Technologie und Entwicklung
 
-- **Plattform:** Windows
-- **Laufzeit und Entwicklungsplattform:** .NET 10
-- **Oberfläche:** grafische Desktop-Anwendung (DE/EN)
-- **Speichertechnik:** IVXFS, GPT und Windows BitLocker
-- **Kryptografie:** AES-256-GCM, XTS-AES-256, Argon2id und TOTP
-- **Veröffentlichungsmodell:** Closed Source
+![Plattform: Windows](https://img.shields.io/badge/Plattform-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white) ![Laufzeit: .NET 10](https://img.shields.io/badge/Laufzeit-.NET%2010-512BD4?style=for-the-badge&logo=dotnet&logoColor=white) ![Oberfläche: Desktop · EN/DE](https://img.shields.io/badge/Oberfl%C3%A4che-Desktop%20%C2%B7%20EN%2FDE-334155?style=for-the-badge)
+
+![Speicher: IVXFS · GPT · BitLocker](https://img.shields.io/badge/Speicher-IVXFS%20%C2%B7%20GPT%20%C2%B7%20BitLocker-0369A1?style=for-the-badge) ![Verschlüsselung: AES-256-GCM · XTS-AES-256](https://img.shields.io/badge/Verschl%C3%BCsselung-AES--256--GCM%20%C2%B7%20XTS--AES--256-0F766E?style=for-the-badge)
+
+![Schlüsselableitung: Argon2id](https://img.shields.io/badge/Schl%C3%BCsselableitung-Argon2id-0F766E?style=for-the-badge) ![Authentifizierung: TOTP · 2FA](https://img.shields.io/badge/Authentifizierung-TOTP%20%C2%B7%202FA-0F766E?style=for-the-badge) ![Lizenz: Closed Source](https://img.shields.io/badge/Lizenz-Closed%20Source-475569?style=for-the-badge)
 
 ## Kryptografisches Design
 
