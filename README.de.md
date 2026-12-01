@@ -14,12 +14,17 @@ IRONVEIL X kombiniert ein verschlüsseltes IVXFS-Datenvolume mit einer separaten
 
 ![Schlüsselableitung: Argon2id](https://img.shields.io/badge/Schl%C3%BCsselableitung-Argon2id-0F766E?style=for-the-badge) ![Authentifizierung: TOTP · 2FA](https://img.shields.io/badge/Authentifizierung-TOTP%20%C2%B7%202FA-0F766E?style=for-the-badge) ![Lizenz: Closed Source](https://img.shields.io/badge/Lizenz-Closed%20Source-475569?style=for-the-badge)
 
+## Aktueller Entwicklungsstand
+
+**Entwicklungskandidat – 1. Dezember 2026.** Ein unabhängiges Sicherheitsaudit liegt nicht vor. Windows-Kompatibilität und Regressionstests sind vor einer finalen Veröffentlichung zu prüfen.
+
 ## Kryptografisches Design
 
 | Komponente | Technologie | Zweck |
 |---|---|---|
 | IVXFS | AES-256-GCM | Authentifizierte Verschlüsselung von Dateiinhalten und Dateinamen |
-| Passwortableitung | Argon2id | Speicherintensive passwortbasierte Schlüsselableitung |
+| Passwortableitung | Argon2id (128 MiB, 3 Iterationen, 4 parallele Bahnen) | Speicherintensive passwortbasierte Schlüsselableitung |
+| Schlüsselableitung | HKDF-SHA512 | Ableitung zweckgebundener Schlüssel |
 | Authentifizierung | TOTP, sechsstelliger Code | Zusätzlicher Authentifizierungsfaktor |
 | Startpartition | BitLocker, XTS-AES-256 | Separate Speicherverschlüsselung |
 | Partitionslayout | GPT (in der Demo sichtbar) | Trennung von Startpartition und IVXFS |
@@ -36,37 +41,33 @@ AES-GCM bietet bei korrekter Implementierung mit eindeutigen Nonces und geprüft
 - Anzeige von Gerätestatus, Schutzstatus, Partitionen und Verschlüsselungsverfahren.
 - Gerätekennungen und Seriennummern dienen der Information, können kopiert oder imitiert werden und sind kein Echtheitsnachweis.
 
+## Schutzprofile und Sicherheitsarchitektur
+
+| Profil | Authentifizierung |
+|---|---|
+| Standard | Passwort und lokales QR-basiertes TOTP |
+| Enhanced | Passwort, TOTP und kompatible TPM-gestützte lokale Bindung |
+| Hardware | Passwort, TOTP und kompatible RSA-PIV-Smartcard oder YubiKey |
+
+Kompatible Profile können optional einen unabhängigen HTTPS-Authenticator-Dienst mit IVXFS6 und externem Rollback-Prüfstand verwenden. Der Offlinebetrieb mit lokalem TOTP bleibt möglich. Hardwareprofile erfordern erfolgreiche kryptografische Kompatibilitätsprüfungen.
+
+- Lokaler DPAPI-geschützter Rollback-Prüfstand mit zusätzlichen Prüfungen vor Export und Änderungen.
+- Aktive IVXFS-Schlüsselpuffer werden nicht verschoben und bei Freigabe gezielt überschrieben. Dies schützt nicht vor Speicherabbildern, Auslagerung oder einem kompromittierten Betriebssystem.
+- Der Manager läuft mit Administratorrechten; vollständige Rechteisolierung besteht nicht.
+- Sitzungsdauer zunächst 60 Minuten, verlängerbar; die fünfminütige Inaktivitätssperre bleibt aktiv. Tray-Integration und zweisprachiges Handbuch.
+- Optionale lokale Authenticode-Signierung. Selbstsignierte Zertifikate sind nicht öffentlich vertrauenswürdig.
+
 ## Implementierungsstand der Dokumentation
 
-Diese Übersicht basiert auf der sichtbaren Anwendung und ihrem integrierten Handbuch. Programmiersprache, UI-Framework, Abhängigkeiten, Argon2id-Parameter, Nonce-Verwaltung, internes IVXFS-Datenträgerformat und Schlüsselhierarchie wurden nicht anhand des Quellcodes verifiziert. Ein unabhängiges Sicherheitsaudit wird nicht behauptet.
+Die Anwendung wird mit C#, .NET 10 und WPF entwickelt. Die beschriebenen Mechanismen basieren auf dem privaten Entwicklungsquellcode und dem integrierten Handbuch, nicht auf einem unabhängigen Sicherheitsaudit. Lokales TOTP ist kein unabhängiger kryptografischer Schlüsselfaktor. Wird auch der lokale Prüfstand zurückgesetzt, kann die lokale Prüfung einen Rollback nicht sicher erkennen. Der optionale HTTPS-Dienst benötigt eine Verbindung und einen geschützten Server.
 
 ## Screenshots
 
-
-### Laufwerkseinrichtung
-Auswahl eines kompatiblen Wechseldatenträgers.
-![Drive setup](screenshots/2026-12-01%2002_00_20-IRONVEIL%20X.png)
-
-### Zwei-Faktor-Authentifizierung
-IVXFS-Zugriff mit aktuellem Authenticator-Code.
-![Two-factor authentication](screenshots/2026-12-01%2002_01_43-IRONVEIL%20X.png)
-
-### Verschlüsselte Dateiverwaltung
-Verwaltung von Dateien und Ordnern im entsperrten IVXFS-Volume.
-![Encrypted file manager](screenshots/2026-12-01%2002_02_56-IRONVEIL%20X.png)
-
-### Integriertes Benutzerhandbuch
-Integrierte Dokumentation zur Bedienung.
-![User guide](screenshots/2026-12-01%2002_03_17-IRONVEIL%20X.png)
-
-### Geräte- und Verschlüsselungsinformationen
-Anzeige von Partitionen, Gerätedetails und Verschlüsselungsverfahren.
-![Encryption details](screenshots/2026-12-01%2002_04_05-IRONVEIL%20X.png)
-
+Aktualisierte Screenshots der aktuellen Oberfläche folgen. [Bisherige Screenshots und Dokumentation](https://github.com/JeromeX/Ironveil-X/tree/archive/2026-12-01).
 
 ## Videodemonstration
 
-https://www.youtube.com/watch?v=-5rViYYxwjo
+[Videodemonstration der bisherigen Oberfläche](https://www.youtube.com/watch?v=-5rViYYxwjo)
 
 ## Downloads
 
