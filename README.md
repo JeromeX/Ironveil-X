@@ -16,7 +16,7 @@ IRONVEIL X combines an encrypted IVXFS data volume with a separate BitLocker-pro
 
 ## Current development status
 
-**V2.0.0 — Development candidate, December 1, 2026.** The current build is not independently audited. Windows compatibility and regression testing must be completed before a final release.
+**V2.0.0 — Released December 1, 2026.** [Available for free download](https://github.com/JeromeX/Ironveil-X/releases/tag/v2.0.0). No independent security audit has been performed; comprehensive compatibility and regression testing has not been independently verified.
 
 ## Cryptographic design
 
