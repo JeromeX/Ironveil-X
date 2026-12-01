@@ -2,7 +2,7 @@
 
 ## V2.0.0 — 2026-12-01
 
-Development candidate / Entwicklungskandidat
+Regular release / Reguläre Veröffentlichung
 
 ### English
 
@@ -22,6 +22,6 @@ Development candidate / Entwicklungskandidat
 - Verlängerbare 60-Minuten-Sitzung, fünfminütige Inaktivitätssperre, Infobereich und neuer Schließdialog.
 - Optionale lokale Authenticode-Signierung; kein öffentliches Zertifikatsvertrauen.
 
-Final regression tests and independent security audit remain outstanding. / Finale Regressionstests und unabhängiges Sicherheitsaudit stehen aus.
+Comprehensive regression testing has not been confirmed; an independent security audit remains outstanding. / Umfassende Regressionstests sind nicht bestätigt; ein unabhängiges Sicherheitsaudit steht aus.
 
 [Previous version / Vorherige Version](https://github.com/JeromeX/Ironveil-X/tree/archive/2026-12-01)
