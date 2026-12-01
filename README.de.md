@@ -16,7 +16,7 @@ IRONVEIL X kombiniert ein verschlüsseltes IVXFS-Datenvolume mit einer separaten
 
 ## Aktueller Entwicklungsstand
 
-**V2.0.0 – Entwicklungskandidat, 1. Dezember 2026.** Ein unabhängiges Sicherheitsaudit liegt nicht vor. Windows-Kompatibilität und Regressionstests sind vor einer finalen Veröffentlichung zu prüfen.
+**V2.0.0 – Veröffentlicht am 1. Dezember 2026.** [Kostenlos herunterladen](https://github.com/JeromeX/Ironveil-X/releases/tag/v2.0.0). Ein unabhängiges Sicherheitsaudit liegt nicht vor; umfassende Kompatibilitäts- und Regressionstests wurden nicht unabhängig verifiziert.
 
 ## Kryptografisches Design
 
