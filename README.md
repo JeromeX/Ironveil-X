@@ -12,6 +12,23 @@ Ironveil X is a Windows application for drive protection, authentication and enc
 - Protection checks and drive unlocking
 - Encryption and management of selected files
 
+- ## Screenshots
+
+### Drive setup
+![Drive setup](screenshots/drive-setup.webp)
+
+### Two-factor authentication
+![2FA](screenshots/authentication.webp)
+
+### Encrypted file manager
+![File manager](screenshots/file-manager.webp)
+
+### User guide
+![User guide](screenshots/user-guide.webp)
+
+### Encryption details
+![Encryption](screenshots/encryption-details.webp)
+
 ## Video demonstration
 
 [Watch the English-language demonstration](docs/DEMO.md).
