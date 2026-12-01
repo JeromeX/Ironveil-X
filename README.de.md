@@ -66,7 +66,7 @@ Anzeige von Partitionen, Gerätedetails und Verschlüsselungsverfahren.
 
 ## Videodemonstration
 
-[Englischsprachige Demonstration](docs/DEMO.md).
+https://www.youtube.com/watch?v=-5rViYYxwjo
 
 ## Downloads
 
