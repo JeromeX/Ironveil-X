@@ -8,12 +8,11 @@ IRONVEIL X combines an encrypted IVXFS data volume with a separate BitLocker-pro
 
 ## Technology stack
 
-- **Platform:** Windows
-- **Runtime and development platform:** .NET 10
-- **Interface:** graphical desktop application (EN/DE)
-- **Storage technology:** IVXFS, GPT and Windows BitLocker
-- **Cryptography:** AES-256-GCM, XTS-AES-256, Argon2id and TOTP
-- **Distribution model:** closed source
+![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white) ![Runtime: .NET 10](https://img.shields.io/badge/Runtime-.NET%2010-512BD4?style=for-the-badge&logo=dotnet&logoColor=white) ![UI: Desktop · EN/DE](https://img.shields.io/badge/UI-Desktop%20%C2%B7%20EN%2FDE-334155?style=for-the-badge)
+
+![Storage: IVXFS · GPT · BitLocker](https://img.shields.io/badge/Storage-IVXFS%20%C2%B7%20GPT%20%C2%B7%20BitLocker-0369A1?style=for-the-badge) ![Encryption: AES-256-GCM · XTS-AES-256](https://img.shields.io/badge/Encryption-AES--256--GCM%20%C2%B7%20XTS--AES--256-0F766E?style=for-the-badge)
+
+![Key derivation: Argon2id](https://img.shields.io/badge/Key%20derivation-Argon2id-0F766E?style=for-the-badge) ![Authentication: TOTP · 2FA](https://img.shields.io/badge/Authentication-TOTP%20%C2%B7%202FA-0F766E?style=for-the-badge) ![License: Closed Source](https://img.shields.io/badge/License-Closed%20Source-475569?style=for-the-badge)
 
 ## Cryptographic design
 
