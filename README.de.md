@@ -1,4 +1,4 @@
-# IRONVEIL X
+# IRONVEIL X · V2.0.0
 
 **Laufwerksverschlüsselungsmanager für Windows**
 
@@ -16,7 +16,7 @@ IRONVEIL X kombiniert ein verschlüsseltes IVXFS-Datenvolume mit einer separaten
 
 ## Aktueller Entwicklungsstand
 
-**Entwicklungskandidat – 1. Dezember 2026.** Ein unabhängiges Sicherheitsaudit liegt nicht vor. Windows-Kompatibilität und Regressionstests sind vor einer finalen Veröffentlichung zu prüfen.
+**V2.0.0 – Entwicklungskandidat, 1. Dezember 2026.** Ein unabhängiges Sicherheitsaudit liegt nicht vor. Windows-Kompatibilität und Regressionstests sind vor einer finalen Veröffentlichung zu prüfen.
 
 ## Kryptografisches Design
 
@@ -49,7 +49,7 @@ AES-GCM bietet bei korrekter Implementierung mit eindeutigen Nonces und geprüft
 | Enhanced | Passwort, TOTP und kompatible TPM-gestützte lokale Bindung |
 | Hardware | Passwort, TOTP und kompatible RSA-PIV-Smartcard oder YubiKey |
 
-Kompatible Profile können optional einen unabhängigen HTTPS-Authenticator-Dienst mit IVXFS6 und externem Rollback-Prüfstand verwenden. Der Offlinebetrieb mit lokalem TOTP bleibt möglich. Hardwareprofile erfordern erfolgreiche kryptografische Kompatibilitätsprüfungen.
+Standard und Hardware können optional einen unabhängigen HTTPS-Authenticator-Dienst mit IVXFS6 und externem Rollback-Prüfstand verwenden. Der Offlinebetrieb mit lokalem TOTP bleibt möglich. Hardwareprofile erfordern erfolgreiche kryptografische Kompatibilitätsprüfungen.
 
 - Lokaler DPAPI-geschützter Rollback-Prüfstand mit zusätzlichen Prüfungen vor Export und Änderungen.
 - Aktive IVXFS-Schlüsselpuffer werden nicht verschoben und bei Freigabe gezielt überschrieben. Dies schützt nicht vor Speicherabbildern, Auslagerung oder einem kompromittierten Betriebssystem.
@@ -61,13 +61,41 @@ Kompatible Profile können optional einen unabhängigen HTTPS-Authenticator-Dien
 
 Die Anwendung wird mit C#, .NET 10 und WPF entwickelt. Die beschriebenen Mechanismen basieren auf dem privaten Entwicklungsquellcode und dem integrierten Handbuch, nicht auf einem unabhängigen Sicherheitsaudit. Lokales TOTP ist kein unabhängiger kryptografischer Schlüsselfaktor. Wird auch der lokale Prüfstand zurückgesetzt, kann die lokale Prüfung einen Rollback nicht sicher erkennen. Der optionale HTTPS-Dienst benötigt eine Verbindung und einen geschützten Server.
 
-## Screenshots
+## Screenshots – V2.0.0
 
-Aktualisierte Screenshots der aktuellen Oberfläche folgen. [Bisherige Screenshots und Dokumentation](https://github.com/JeromeX/Ironveil-X/tree/archive/2026-12-01).
+### Gesperrtes Volume
+
+![Gesperrtes Volume](screenshots/2026-12-01%2019_14_36-IRONVEIL%20X.png)
+
+### Schutzprüfung und Entsperrung
+
+![Schutzprüfung und Entsperrung](screenshots/2026-12-01%2019_17_36-IRONVEIL%20X.png)
+
+### Verschlüsselte Dateiverwaltung
+
+![Verschlüsselte Dateiverwaltung](screenshots/2026-12-01%2019_17_49-IRONVEIL%20X.png)
+
+### Integriertes Handbuch
+
+![Integriertes Handbuch](screenshots/2026-12-01%2019_18_09-IRONVEIL%20X.png)
+
+### Deutsche Oberfläche
+
+![Deutsche Oberfläche](screenshots/2026-12-01%2019_18_40-IRONVEIL%20X.png)
+
+### Sitzungs- und Schließdialog
+
+![Sitzungs- und Schließdialog](screenshots/2026-12-01%2019_19_03-IRONVEIL%20X.png)
+
+### Infobereich und verbleibende Sitzungszeit
+
+![Infobereich und verbleibende Sitzungszeit](screenshots/2026-12-01%2019_19_24-.png)
+
+[Archiv der bisherigen Version](https://github.com/JeromeX/Ironveil-X/tree/archive/2026-12-01)
 
 ## Videodemonstration
 
-[Videodemonstration der bisherigen Oberfläche](https://www.youtube.com/watch?v=-5rViYYxwjo)
+[Videodemonstrationen](docs/DEMO.md) · [Änderungsprotokoll V2.0.0](CHANGELOG.md)
 
 ## Downloads
 
