@@ -22,23 +22,23 @@ IRONVEIL X is designed to protect removable storage devices and manage encrypted
 
 ### Drive setup
 Select a compatible removable drive and configure its protection.
-![Drive setup](screenshots/drive-setup.webp)
+![Drive setup](DE/drive-setup.webp)
 
 ### Two-factor authentication
 Unlock IVXFS using the current authenticator code.
-![Two-factor authentication](screenshots/authentication.webp)
+![Two-factor authentication](DE/authentication.webp)
 
 ### Encrypted file manager
 Manage files and folders within the unlocked IVXFS volume.
-![Encrypted file manager](screenshots/file-manager.webp)
+![Encrypted file manager](DE/file-manager.webp)
 
 ### Integrated user guide
 Access guidance on setup, authentication, file management and recovery.
-![User guide](screenshots/user-guide.webp)
+![User guide](DE/user-guide.webp)
 
 ### Device and encryption information
 Review partition information, device details and encryption methods.
-![Encryption details](screenshots/encryption-details.webp)
+![Encryption details](DE/encryption-details.webp)
 
 ## Video demonstration
 
