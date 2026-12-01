@@ -1,4 +1,4 @@
-# IRONVEIL X
+# IRONVEIL X · V2.0.0
 
 **Drive encryption manager for Windows**
 
@@ -16,7 +16,7 @@ IRONVEIL X combines an encrypted IVXFS data volume with a separate BitLocker-pro
 
 ## Current development status
 
-**Development candidate — December 1, 2026.** The current build is not independently audited. Windows compatibility and regression testing must be completed before a final release.
+**V2.0.0 — Development candidate, December 1, 2026.** The current build is not independently audited. Windows compatibility and regression testing must be completed before a final release.
 
 ## Cryptographic design
 
@@ -49,7 +49,7 @@ AES-GCM provides confidentiality and integrity when correctly implemented with u
 | Enhanced | Password, TOTP and compatible TPM-backed local binding |
 | Hardware | Password, TOTP and compatible RSA-PIV smart card or YubiKey |
 
-Compatible profiles can optionally use an independent HTTPS authenticator service with IVXFS6 and an external rollback checkpoint. Offline operation remains available with local TOTP. Hardware availability depends on successful cryptographic compatibility checks.
+Standard and Hardware can optionally use an independent HTTPS authenticator service with IVXFS6 and an external rollback checkpoint. Offline operation remains available with local TOTP. Hardware availability depends on successful cryptographic compatibility checks.
 
 - Local rollback checkpoint protected by Windows DPAPI; additional checks before exports and changes.
 - Active IVXFS key buffers are pinned and explicitly cleared when released. This does not prevent memory dumps, paging or attacks by a compromised operating system.
@@ -61,13 +61,41 @@ Compatible profiles can optionally use an independent HTTPS authenticator servic
 
 The application is developed in C# using .NET 10 and WPF. The documented mechanisms are based on the private development source and integrated guide, not an independent security audit. Local TOTP is not an independent cryptographic key factor; local rollback checks cannot guarantee detection if the local checkpoint is also restored. The optional HTTPS service requires connectivity and a protected server.
 
-## Screenshots
+## Screenshots — V2.0.0
 
-Updated screenshots will be added for the current interface. [Previous screenshots and documentation](https://github.com/JeromeX/Ironveil-X/tree/archive/2026-12-01).
+### Locked volume
+
+![Locked volume](screenshots/2026-12-01%2019_14_36-IRONVEIL%20X.png)
+
+### Protection checks and unlocking
+
+![Protection checks and unlocking](screenshots/2026-12-01%2019_17_36-IRONVEIL%20X.png)
+
+### Encrypted file manager
+
+![Encrypted file manager](screenshots/2026-12-01%2019_17_49-IRONVEIL%20X.png)
+
+### Integrated user guide
+
+![Integrated user guide](screenshots/2026-12-01%2019_18_09-IRONVEIL%20X.png)
+
+### German interface
+
+![German interface](screenshots/2026-12-01%2019_18_40-IRONVEIL%20X.png)
+
+### Session and exit dialog
+
+![Session and exit dialog](screenshots/2026-12-01%2019_19_03-IRONVEIL%20X.png)
+
+### System tray and remaining session time
+
+![System tray and remaining session time](screenshots/2026-12-01%2019_19_24-.png)
+
+[Previous version archive](https://github.com/JeromeX/Ironveil-X/tree/archive/2026-12-01)
 
 ## Video demonstration
 
-[English-language demonstration of the previous interface](docs/DEMO.md).
+[Video demonstrations](docs/DEMO.md) · [V2.0.0 changelog](CHANGELOG.md).
 
 ## Downloads
 
